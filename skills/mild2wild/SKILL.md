@@ -9,6 +9,8 @@ user-invocable: true
 
 Many variants of one subject, safe to structurally different. Ends in a pick, then a build.
 
+**In Codex:** subagents are `spawn_agent` (only a few run at once, so wave them), and `gallery.py` sits next to this file.
+
 ## Ladder
 - **mild:** same layout; one axis moves (axes.md).
 - **medium:** layout reworked; same tokens.

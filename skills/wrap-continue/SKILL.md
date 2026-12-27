@@ -20,6 +20,8 @@ Everything below assumes the task continues.
 
 Section 3 and Section 5 below both target 150–350 words with the structure rules given in each section.
 
+**In Codex:** `/name` is `$name`. Where this says `TaskList`/`TaskStop`, use `list_agents`/`interrupt_agent` and stop the shell sessions you started. `$CLAUDE_CODE_SESSION_ID` is `$CODEX_THREAD_ID`. Skip the thread name and `/rename`. The `cco`/`ccp` launchers start Claude Code, so a Codex successor gets the pasted block. Scripts and files under `~/.claude` may be missing or not writable: run what exists, and name each skipped step.
+
 ## 1. Stop background writers first — ordering is load-bearing
 
 Nothing may be observed about repository state until everything that could still be writing has stopped.

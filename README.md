@@ -57,6 +57,22 @@ npx skills add seansmithworks/agent-skills -s '*' -g       # all of them, global
 
 `-a claude-code` targets Claude Code specifically. `-g` installs to `~/.claude/skills` instead of the current project.
 
+### Claude Code and Codex from one clone
+
+Claude Code reads `~/.claude/skills`, Codex reads `~/.agents/skills`. Link each skill into both, so `git pull` updates both:
+
+```bash
+git clone https://github.com/seansmithworks/agent-skills ~/agent-skills
+mkdir -p ~/.claude/skills ~/.agents/skills
+for d in ~/agent-skills/skills/*/; do
+  for t in ~/.claude/skills ~/.agents/skills; do
+    [ -e "$t/$(basename "$d")" ] || ln -s "${d%/}" "$t/$(basename "$d")"
+  done
+done
+```
+
+In Codex, call a skill as `$name` (`$wrap`, not `/wrap`). All eight load there. The `gh-*` skills need no changes; `wrap`, `wrap-continue`, `mild2wild` and `model-census` carry a short "In Codex" note. `model-census` still reports Claude Code sessions only, and the `ccp`/`cco` launchers start Claude Code only.
+
 The launchers need three companion files that aren't skills, copy them first:
 
 ```bash
