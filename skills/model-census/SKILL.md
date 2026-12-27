@@ -12,6 +12,8 @@ metadata:
 
 Neither the API console nor `ccusage` can see subagent type or repo — they see API keys and token counts, not which agent definition ran or what it was working on. This skill reads the transcripts directly.
 
+**In Codex:** the script runs as is, but it counts Claude Code transcripts only, never Codex sessions. `<skill dir>` is the folder holding this file.
+
 ## What it reads
 
 `~/.claude/projects/**/*.jsonl` (main-thread transcripts) and `~/.claude/projects/**/subagents/agent-*.jsonl` (subagent transcripts). Subagent type is recovered by joining the parent transcript's `Agent` tool_use (`input.subagent_type`) to the matching tool_result's `agentId: <id>` line, then matching that id to its subagent transcript. Token counts are raw counts, not dollars — this is a routing check, not a billing report.

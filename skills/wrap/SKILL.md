@@ -14,6 +14,8 @@ Close out a session so nothing valuable dies with it, and so the last thing Sean
 
 **Route first.** Stopping → wrap. Continuing the same work in a fresh thread → `/wrap-continue`, stop here. The signal is stopping vs. continuing, not how much context was burned.
 
+**In Codex:** `/wrap` is `$wrap`. Where this says `TaskList`/`TaskStop`, use `list_agents`/`interrupt_agent` and stop the shell sessions you started. `$CLAUDE_CODE_SESSION_ID` is `$CODEX_THREAD_ID`. Scripts and files under `~/.claude` may be missing or not writable: run what exists, and name each skipped step in the close-out.
+
 ---
 
 ## Hard rules
